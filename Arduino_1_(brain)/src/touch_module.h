@@ -89,12 +89,6 @@ public:
         TouchPoint second = readTouch();
         if (!second.pressed) return 0;
 
-        Serial.print("Read touch: x="); Serial.print(first.x);
-        Serial.print(", y="); Serial.print(first.y);
-        Serial.print(" | x="); Serial.print(second.x);
-        Serial.print(", y="); Serial.println(second.y);
-
-
         // --- verificam daca cele doua citiri sunt consistente ---
         if (abs(first.x - second.x) > 50 || abs(first.y - second.y) > 50) return 0;
 
@@ -103,16 +97,9 @@ public:
         int16_t y = (first.y + second.y) / 2;
 
 
-        if (x > 350 && x < 560 && y > 130 && y < 280) {
-            Serial.println("x: " + String(x) + " y: " + String(y));
-            return -1;
-        } else if (x > 120 && x < 330 && y > 130 && y < 290) {
-            Serial.println("x: " + String(x) + " y: " + String(y));
-            return 1;
-        } else if (x > 350 && x < 560 && y > 300 && y < 940) {
-            Serial.println("x: " + String(x) + " y: " + String(y));
-            return 2;
-        }
+        if (x > 350 && x < 560 && y > 130 && y < 280) return -1; 
+        else if (x > 120 && x < 330 && y > 130 && y < 290) return 1; 
+        else if (x > 350 && x < 560 && y > 300 && y < 940) return 2;
 
         return 0;
     }
