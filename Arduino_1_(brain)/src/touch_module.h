@@ -49,6 +49,7 @@ public:
             p.pressed = false;
             return p;
         }
+        _delay_ms(50);
 
         // --- CITIRE X (XP=PB0 HIGH, XM=PC2 LOW, citire pe YP=PC3=A3) ---
         DDRB |=  (1 << PB0);  PORTB |=  (1 << PB0);
@@ -69,7 +70,7 @@ public:
         restoreLCD();
 
         // --- FILTRARE ZGOMOT  ---
-        if (p.x > 50 && p.x < 970 && p.y > 50 && p.y < 970) {
+        if (p.x > 60 && p.x < 950 && p.y > 60 && p.y < 950) {
             p.pressed = true;
         } else {
             p.pressed = false;

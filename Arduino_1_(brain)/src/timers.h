@@ -2,7 +2,7 @@
 
 void init_timer_1() {
     TCCR1B |= (1 << WGM12);
-    TCCR1B |= (1 << CS10);
+    TCCR1B |= (1 << CS01); 
     OCR1A = 60000;
     TIMSK1 |= (1 << OCIE1A);
 }

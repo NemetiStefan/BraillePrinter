@@ -1,5 +1,6 @@
 #include <util/delay.h>
 
+
 #include "init.h"
 #include "LCD.h"
 #include "timers.h"
@@ -8,10 +9,8 @@
 #include "usart.h"
 
 
-#define LCD_CS_PORT PORTB
-#define LCD_CS_PIN PB2
 #define SD_CS_PORT PORTB
-#define SD_CS_PIN PB1
+#define SD_CS_PIN PB2
 
 //ID ul global al lcd-ului
 volatile uint16_t LCD_ID;
@@ -24,7 +23,7 @@ volatile uint8_t fileIndex = 0;
 
 MCUFRIEND_kbv tft;
 Touch touch;
-SimpleSD sd(PB2);
+SimpleSD sd(SD_CS_PIN);
 
 
 /*
@@ -185,6 +184,9 @@ void start_menu() {
 
 
 int main(void) {
+
+    uint8_t check = sd.begin() && sd.mount();
+
 	init_timer_adc_for_lcd();
 	LCD_ID = init_lcd(tft);
     
@@ -192,6 +194,7 @@ int main(void) {
 
 	touch.init();
 	usart_init();
+
 
 	start_menu();
 	tft.fillScreen(0x0000);

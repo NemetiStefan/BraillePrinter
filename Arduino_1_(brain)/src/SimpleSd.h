@@ -1,6 +1,7 @@
 #include <avr/io.h>
 #include <util/delay.h>
 
+
 /*
 @ strcutura flosita la file streaming
 */
@@ -111,21 +112,29 @@ public:
         // init hardware
         DDRB |= (1 << PB3) | (1 << PB5) | (1 << _cs_pin);
         SPCR = (1 << SPE) | (1 << MSTR) | (1 << SPR1) | (1 << SPR0);
+        DDRB &= ~(1 << PB4);
+        PORTB &= ~(1 << PB4);
         
         csHigh();
+
+        _delay_ms(500); 
+
         for (uint8_t i = 0; i < 10; i++) spiTransfer(0xFF);
 
         // CMD0 - Reset
         if (sendCommand(0, 0) != 0x01) { csHigh(); return false; }
         csHigh();
+        _delay_ms(10);
 
         // CMD8 - Verificare voltaj
         sendCommand(8, 0x1AA);
         for(uint8_t i=0; i<4; i++) spiTransfer(0xFF);
         csHigh();
 
+        _delay_ms(10);
+
         // ACMD41 - Initializare
-        uint16_t retry = 2000;
+        uint16_t retry = 5000;
         while (retry--) {
             sendCommand(55, 0); 
             csHigh();
