@@ -86,7 +86,7 @@ const uint8_t braille_codification[] = {
     0b00000000, // 91: [ (nealocat)
     0b00000000, // 92: \ (nealocat)
     0b00000000, // 93: ] (nealocat)
-    0b00000000, // 94: ^ (nealocat)
+    0b00100000, // 94: ^ (Punctul 6)
     0b00100100  // 95: _ (Punctele 3, 6)
 };
 
